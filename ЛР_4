@@ -1,0 +1,14 @@
+message = input("Введіть повідомлення: ")
+shift = int(input("Введіть зсув: "))
+
+result = ""
+
+for ch in message:
+    if 'A' <= ch <= 'Z':   # великі літери
+        result += chr((ord(ch) - ord('A') + shift) % 26 + ord('A'))
+    elif 'a' <= ch <= 'z': # малі літери
+        result += chr((ord(ch) - ord('a') + shift) % 26 + ord('a'))
+    else:
+        result += ch       # інші символи залишаємо
+
+print("Зашифроване повідомлення:", result)
